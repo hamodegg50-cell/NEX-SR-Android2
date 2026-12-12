@@ -166,6 +166,9 @@ public class FloatingService extends Service {
             MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
             mp = mpm.getMediaProjection(MainActivity.projectionCode, MainActivity.projectionData);
             MainActivity.projectionData = null;
+            mp.registerCallback(new MediaProjection.Callback() {
+                @Override public void onStop() { if (isRecording) stopRec(); }
+            }, handler);
             vd = mp.createVirtualDisplay("NEX_SR", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
             mr.start();
 
