@@ -123,7 +123,6 @@ public class FloatingService extends Service {
         });
         wm.addView(capsule, p);
     }
-
     private Button makeBtn(String t, String col) {
         Button b = new Button(this);
         b.setText(t); b.setTextColor(Color.parseColor(col)); b.setTextSize(12f);
@@ -159,7 +158,7 @@ public class FloatingService extends Service {
             mr.setOutputFile(pfd.getFileDescriptor());
             mr.setVideoSize(w, h); mr.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
             if (micOn) mr.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
-                        mr.setVideoEncodingBitRate(qualityMode == 0 ? 2500000 : 6000000);
+            mr.setVideoEncodingBitRate(qualityMode == 0 ? 2500000 : 6000000);
             mr.setVideoFrameRate(30);
             mr.prepare();
 
@@ -167,10 +166,6 @@ public class FloatingService extends Service {
             mp = mpm.getMediaProjection(MainActivity.projectionCode, MainActivity.projectionData);
             MainActivity.projectionData = null;
             mp.registerCallback(new MediaProjection.Callback() {
-                @Override public void onStop() { if (isRecording) stopRec(); }
-            }, handler);
-            vd = mp.createVirtualDisplay("NEX_SR", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
-
                 @Override public void onStop() { if (isRecording) stopRec(); }
             }, handler);
             vd = mp.createVirtualDisplay("NEX_SR", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
@@ -198,6 +193,15 @@ public class FloatingService extends Service {
         } catch (Exception e) {}
     }
 
-    @Override public void onDestroy() { if (isRecording) stopRec(); if (capsule != null) wm.removeView(capsule); super.onDestroy(); }
-    @Override public IBinder onBind(Intent i) { return null; }
+    @Override
+    public void onDestroy() {
+        if (isRecording) stopRec();
+        if (capsule != null) wm.removeView(capsule);
+        super.onDestroy();
+    }
+
+    @Override
+    public IBinder onBind(Intent i) {
+        return null;
+    }
 }
