@@ -159,11 +159,12 @@ public class FloatingService extends Service {
             mr.setOutputFile(pfd.getFileDescriptor());
             mr.setVideoSize(w, h); mr.setVideoEncoder(MediaRecorder.VideoEncoder.H264);
             if (micOn) mr.setAudioEncoder(MediaRecorder.AudioEncoder.AAC);
-            mr.setVideoEncodingBitRate(qualityMode == 0 ? 3000000 : 8000000); mr.setVideoFrameRate(60);
+                        mr.setVideoEncodingBitRate(qualityMode == 0 ? 2500000 : 6000000);
+            mr.setVideoFrameRate(30);
             mr.prepare();
 
             MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
-            mp = mpm.getMediaProjection(MainActivity.projectionCode, (Intent) MainActivity.projectionData.clone());
+            mp = mpm.getMediaProjection(MainActivity.projectionCode, MainActivity.projectionData);
             MainActivity.projectionData = null;
             vd = mp.createVirtualDisplay("NEX_SR", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
             mr.start();
