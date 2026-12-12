@@ -170,6 +170,10 @@ public class FloatingService extends Service {
                 @Override public void onStop() { if (isRecording) stopRec(); }
             }, handler);
             vd = mp.createVirtualDisplay("NEX_SR", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
+
+                @Override public void onStop() { if (isRecording) stopRec(); }
+            }, handler);
+            vd = mp.createVirtualDisplay("NEX_SR", w, h, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, mr.getSurface(), null, null);
             mr.start();
 
             isRecording = true; isRecActive = true; seconds = 0;
